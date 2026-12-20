@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f5ef"><meta name="description" content="Projetos, cultura, informação, acolhimento e participação na Biblioteca do IFMG Campus Sabará.">
+<meta name="theme-color" content="#285d4d">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Biblioteca Aberta"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="../icons/biblioteca-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icons/biblioteca-icon.svg"><meta name="description" content="Projetos, cultura, informação, acolhimento e participação na Biblioteca do IFMG Campus Sabará.">
 <title>Biblioteca Aberta | IFMG Campus Sabará</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -16,10 +18,15 @@ header{display:flex;align-items:center;justify-content:space-between;padding:20p
 .participar{margin:70px 0;background:var(--mint);border-radius:30px;padding:35px;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}.participar p{color:#5e7066;line-height:1.65;max-width:650px}.cta{display:inline-flex;background:var(--green);color:white;border-radius:99px;padding:13px 18px;font-size:13px;font-weight:800}footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:12px}.notice{font-size:11px;color:var(--muted);margin:18px 0}
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:25px;padding-top:55px}.hero-art{max-width:430px}.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.wrap{width:calc(100% - 30px)}nav{display:none}.hero{padding:48px 0 38px}h1{font-size:48px}.lead{font-size:15px}.quick{grid-template-columns:repeat(2,1fr);margin-bottom:48px}.grid{grid-template-columns:1fr}.card{min-height:245px}.section-title{align-items:flex-start;flex-direction:column}.participar{grid-template-columns:1fr;padding:25px;margin:50px 0}footer{flex-direction:column}}
+ .install-app{border:0;border-radius:99px;background:var(--green);color:white;padding:10px 15px;font:700 12px "DM Sans";cursor:pointer}
+.install-app[hidden]{display:none}
+.pwa-help{font-size:12px;color:var(--muted);margin:8px 0 0}
+@media(max-width:560px){header{gap:10px}.install-app{font-size:11px;padding:9px 11px}}
 </style></head><body>
-<header class="wrap"><a class="brand" href="./"><span class="brandmark">✳</span><span>Biblioteca Aberta<small>IFMG · Campus Sabará</small></span></a><nav><a href="#projetos">Projetos</a><a href="#participar">Participar</a><a href="#sobre">Sobre</a></nav></header>
+<header class="wrap"><a class="brand" href="./"><span class="brandmark">✳</span><span>Biblioteca Aberta<small>IFMG · Campus Sabará</small></span></a><button class="install-app" id="install-app" type="button" hidden>Instalar aplicativo</button><nav><a href="#projetos">Projetos</a><a href="#participar">Participar</a><a href="#sobre">Sobre</a></nav></header>
 <main class="wrap">
 <section class="hero"><div><div class="kicker">Um espaço para descobrir e participar</div><h1>O que você quer <span>descobrir</span> hoje?</h1><p class="lead">A biblioteca também é lugar de encontro, criação, troca e novas possibilidades. Explore iniciativas, conheça pessoas e encontre um jeito de participar.</p></div><aside class="hero-art"><b>✿ ✳</b><p>Ideias, pessoas e experiências que fazem a biblioteca acontecer.</p></aside></section>
+<p class="pwa-help" id="pwa-help" aria-live="polite"></p>
 <section class="quick"><a href="#projetos" data-f="Cultura e criatividade"><b>✎</b>Ler e criar</a><a href="#projetos" data-f="Acolhimento e pertencimento"><b>♡</b>Conhecer pessoas</a><a href="#participar"><b>✳</b>Participar</a><a href="#projetos" data-f="Formação e autonomia"><b>↗</b>Planejar meu futuro</a></section>
 <section id="projetos"><div class="section-title"><div><div class="kicker">Conheça o que acontece por aqui</div><h2>Projetos e iniciativas</h2></div><p>Explore por tema ou descubra algo novo.</p></div>
 <div class="filters"><button class="filter" aria-pressed="true" data-filter="Todos">Tudo</button><button class="filter" aria-pressed="false" data-filter="Acolhimento e pertencimento">Acolhimento</button><button class="filter" aria-pressed="false" data-filter="Informação e oportunidades">Informação</button><button class="filter" aria-pressed="false" data-filter="Cultura e criatividade">Cultura</button><button class="filter" aria-pressed="false" data-filter="Formação e autonomia">Formação</button><button class="filter" aria-pressed="false" data-filter="Produção e talentos">Talentos</button></div>
@@ -31,6 +38,11 @@ header{display:flex;align-items:center;justify-content:space-between;padding:20p
 let items=[];const grid=document.getElementById("cards");
 function render(f="Todos"){grid.replaceChildren();items.filter(p=>p.publico&&(f==="Todos"||p.eixo===f)).forEach(p=>{const c=document.createElement("article");c.className="card "+p.tema;const t=document.createElement("div");t.className="cardtop";const i=document.createElement("span");i.className="icon";i.textContent=p.icone;const tag=document.createElement("span");tag.className="tag";tag.textContent=p.eixo;t.append(i,tag);const h=document.createElement("h3");h.textContent=p.nome;const d=document.createElement("p");d.textContent=p.descricao;const m=document.createElement("div");m.className="meta";m.textContent=p.natureza;const b=document.createElement("div");b.className="bottom";const s=document.createElement("span");s.className=p.status;const dot=document.createElement("i");dot.className="dot";s.append(dot,document.createTextNode(p.statusLabel));b.append(s);if(p.link){const a=document.createElement("a");a.className="arrow";a.href=p.link;a.target="_blank";a.rel="noopener";a.textContent="↗";a.setAttribute("aria-label",p.acao+": "+p.nome);b.append(a)}c.append(t,h,d,m,b);grid.append(c)})}
 fetch("./dados/projetos.json").then(r=>r.json()).then(d=>{items=d;render()}).catch(()=>{grid.textContent="Não foi possível carregar a lista de iniciativas. Consulte a biblioteca."});
+let installPrompt=null;const installButton=document.getElementById("install-app");const pwaHelp=document.getElementById("pwa-help");
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;installButton.hidden=false;});
+installButton.addEventListener("click",async()=>{if(!installPrompt){pwaHelp.textContent="Para adicionar à tela inicial, use o menu do navegador e escolha Instalar aplicativo ou Adicionar à tela inicial.";return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true;});
+window.addEventListener("appinstalled",()=>{installButton.hidden=true;pwaHelp.textContent="Biblioteca Aberta instalada.";});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{pwaHelp.textContent="A navegação continua disponível, mas não foi possível ativar o modo offline neste navegador."; }));}
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");render(b.dataset.filter)}));
 document.querySelectorAll("[data-f]").forEach(a=>a.addEventListener("click",()=>{const f=a.dataset.f;document.querySelectorAll(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===f)));render(f)}));
 </script></body></html>
