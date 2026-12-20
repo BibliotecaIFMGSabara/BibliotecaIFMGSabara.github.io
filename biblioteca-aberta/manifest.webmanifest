@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Biblioteca Aberta — IFMG Campus Sabará",
+  "short_name": "Biblioteca Aberta",
+  "description": "Projetos, cultura, informação, acolhimento e participação na Biblioteca do IFMG Campus Sabará.",
+  "lang": "pt-BR",
+  "start_url": "./?origem=instalacao",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f7f5ef",
+  "theme_color": "#285d4d",
+  "icons": [
+    {
+      "src": "../icons/biblioteca-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
