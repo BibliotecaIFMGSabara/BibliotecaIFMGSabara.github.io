@@ -1,20 +1,28 @@
-# Biblioteca Aberta — protótipo 0.1
+# Biblioteca Aberta — portal público e PWA
 
-Área experimental independente para o portal público da Biblioteca do IFMG Campus Sabará.
-
-## Arquivos
-- index.html — portal responsivo, navegação por interesses e filtros por eixo.
-- dados/projetos.json — fonte inicial dos cards públicos.
+Portal público de projetos e iniciativas da Biblioteca do IFMG Campus Sabará.
 
 ## Acesso
-Após integração deste branch à branch principal, o portal ficará em https://bibliotecaifmgsabara.github.io/biblioteca-aberta/.
+- Página inicial do repositório: https://bibliotecaifmgsabara.github.io/
+- Biblioteca Aberta: https://bibliotecaifmgsabara.github.io/biblioteca-aberta/
 
-## Escopo e proteção
-- A página inicial atual do repositório não foi substituída.
-- Os destinos conhecidos de Entrelinhas/Marcadores, Quebra-Cabeça, Tem Sim, Uai e catálogo de DVDs foram preservados.
-- Situações e naturezas ainda não confirmadas estão explicitamente marcadas para validação.
-- Amigos da Biblioteca e Talentos da Casa aparecem como propostas/em planejamento.
-- Orientação profissional aparece como em desenvolvimento.
-- Monitor de Publicações do Repositório, SIGP e quaisquer ferramentas de gestão interna estão excluídos do portal e dos dados públicos.
-- Esta versão não possui login, cadastro, formulário, banco de dados ou coleta de dados pessoais.
-- Biblioteca Aberta é apresentada como identidade/estrutura em organização, não como programa institucional já formalizado.
+## Instalação como aplicativo
+A área Biblioteca Aberta possui manifesto próprio em `biblioteca-aberta/manifest.webmanifest` e service worker em `biblioteca-aberta/service-worker.js`. Em navegadores compatíveis, o botão **Instalar aplicativo** aparece quando o navegador oferece a instalação. Em dispositivos que não exibem esse recurso, use o menu do navegador e escolha “Adicionar à tela inicial”.
+
+O service worker tem escopo restrito a `/biblioteca-aberta/`, mantém os arquivos essenciais e os dados públicos em cache e oferece fallback para abrir a página quando estiver sem conexão. A primeira visita exige internet para carregar os recursos externos e instalar o cache.
+
+A página inicial do repositório mantém seu próprio manifesto e service worker. O PWA da Biblioteca Aberta não substitui nem altera o escopo do PWA da página inicial.
+
+## Conteúdo
+- `index.html`: interface responsiva, filtros e orientação de instalação.
+- `dados/projetos.json`: fonte de dados dos cards públicos.
+- `manifest.webmanifest`: identificação e parâmetros de instalação.
+- `service-worker.js`: cache e fallback offline.
+
+## Situação dos projetos
+O catálogo diferencia propostas em planejamento, iniciativas em desenvolvimento, serviços e projetos pausados. O projeto Um Trem de Cinema está identificado como temporariamente pausado; seu site permanece acessível como registro histórico, sem indicação de programação ativa.
+
+## Privacidade e escopo
+- Não há login, formulário, banco de dados ou coleta de dados pessoais.
+- Ferramentas internas de gestão e monitoramento não integram o portal público.
+- A Biblioteca Aberta apresenta iniciativas e propostas, mas não substitui os registros e procedimentos institucionais próprios de cada projeto.
