@@ -1,4 +1,4 @@
-const CACHE_NAME = "biblioteca-aberta-pwa-v1";
+const CACHE_NAME = "biblioteca-aberta-pwa-v2";
 const CORE = [
   "./",
   "./index.html",
@@ -24,6 +24,13 @@ self.addEventListener("fetch", event => {
       if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
       return response;
     }).catch(async () => (await caches.match(request)) || (await caches.match("./index.html"))));
+    return;
+  }
+  if (new URL(request.url).pathname.endsWith("/dados/projetos.json")) {
+    event.respondWith(fetch(request).then(response => {
+      if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
+      return response;
+    }).catch(() => caches.match(request)));
     return;
   }
   event.respondWith(caches.match(request).then(cached => {
